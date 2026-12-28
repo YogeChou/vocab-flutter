@@ -21,9 +21,9 @@ abstract final class GitHubImport {
       if ((uri.host == 'github.com' || uri.host == 'www.github.com') &&
           path.length >= 5 &&
           (path[2] == 'blob' || path[2] == 'raw')) {
-        // GitHub redirects /raw/ itself, so branch names with a slash work.
-        return Uri.https('github.com').replace(
-          pathSegments: [path[0], path[1], 'raw', ...path.skip(3)],
+        // Not github.com/…/raw/: its redirect can be a stale cached web page.
+        return Uri.https('raw.githubusercontent.com').replace(
+          pathSegments: [path[0], path[1], ...path.skip(3)],
         );
       }
     }

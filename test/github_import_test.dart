@@ -9,11 +9,11 @@ void main() {
     String uri(String link) => GitHubImport.fileUri(link).toString();
     expect(
       uri(' https://github.com/me/vocab/blob/main/dataset/n1.csv?plain=1#L3 '),
-      'https://github.com/me/vocab/raw/main/dataset/n1.csv',
+      'https://raw.githubusercontent.com/me/vocab/main/dataset/n1.csv',
     );
     expect(
       uri('https://github.com/me/vocab/blob/main/%E5%96%AE%E5%AD%97.csv'),
-      'https://github.com/me/vocab/raw/main/%E5%96%AE%E5%AD%97.csv',
+      'https://raw.githubusercontent.com/me/vocab/main/%E5%96%AE%E5%AD%97.csv',
     );
     const raw = 'https://raw.githubusercontent.com/me/vocab/main/n1.csv';
     expect(uri(raw), raw);
