@@ -1,0 +1,179 @@
+{
+  "grammarPoints": [
+    {
+      "id": "g_tameni",
+      "pattern": "〜ために",
+      "level": "N3",
+      "registerTags": ["書面語寄り"],
+      "shortGloss": "為了…（目的）",
+      "description": "為了實現某個目的，刻意採取後面的行動。",
+      "connection": {
+        "slots": ["動詞 辞書形", "名詞 ＋ の"],
+        "tail": "ために"
+      },
+      "usages": [
+        {
+          "id": "u_purpose",
+          "title": "目的",
+          "connectionLabel": "辞書形 ／ 名詞＋の",
+          "hint": null,
+          "note": "後句是自己能控制、刻意去做的行動。",
+          "badge": null,
+          "example": {
+            "jp": "留学する[[ために]]、お金を貯めている。",
+            "zh": "為了留學而在存錢。"
+          }
+        },
+        {
+          "id": "u_cause",
+          "title": "原因・理由",
+          "connectionLabel": "た形 ／ い形容詞",
+          "hint": null,
+          "note": "因為…所以…，後句多為負面結果。",
+          "badge": null,
+          "example": {
+            "jp": "大雨が降っ[[た]]ために、電車が止まった。",
+            "zh": "因為下了大雨，電車停駛了。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "jp": "{留学|りゅうがく}する[[ために]]、お{金|かね}を{貯|た}めている。",
+          "zh": "為了留學而在存錢。"
+        }
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "雨が降るために、試合が中止になった。",
+          "correct": "雨が降っ[[た]]ために、試合が中止になった。",
+          "note": "表示「原因」時前面要用た形。用辞書形會被理解成「目的」，整句意思就反了。"
+        }
+      ],
+      "comparisons": [
+        {
+          "targetId": "g_youni",
+          "targetPattern": "ように",
+          "selfLabel": "意志動詞",
+          "selfExample": "留学する〜",
+          "targetLabel": "無意志・可能形",
+          "targetExample": "話せる〜",
+          "keyDifference": "差別只有一個：前面的動作[[能不能自己控制]]。能 → ために，不能 → ように。"
+        }
+      ],
+      "comparisonSetIds": ["cs_conditionals"],
+      "relatedWords": [
+        { "wordId": "w_tameru", "surface": "貯める", "pos": "transitive" },
+        { "wordId": "w_tomaru", "surface": "止まる", "pos": "intransitive" },
+        { "wordId": "w_chuushi", "surface": "中止", "pos": "noun" }
+      ]
+    },
+    {
+      "id": "g_teiru",
+      "pattern": "〜ている",
+      "level": "N5",
+      "registerTags": ["口語：〜てる"],
+      "shortGloss": "動作或狀態的持續",
+      "description": null,
+      "connection": {
+        "slots": ["動詞 て形"],
+        "tail": "いる"
+      },
+      "usages": [
+        {
+          "id": "u_progress",
+          "title": "進行中",
+          "connectionLabel": null,
+          "hint": "正在做",
+          "note": null,
+          "badge": null,
+          "example": {
+            "jp": "今、ご飯を[[食べている]]。",
+            "zh": "現在正在吃飯。"
+          }
+        },
+        {
+          "id": "u_result",
+          "title": "結果狀態",
+          "connectionLabel": null,
+          "hint": null,
+          "note": null,
+          "badge": { "pos": "intransitive", "note": "動詞才有這個用法" },
+          "example": {
+            "jp": "窓が[[開いている]]。",
+            "zh": "窗戶開著。"
+          }
+        },
+        {
+          "id": "u_habit",
+          "title": "習慣・反覆",
+          "connectionLabel": null,
+          "hint": "一直都在做",
+          "note": null,
+          "badge": null,
+          "example": {
+            "jp": "毎朝ジョギングを[[している]]。",
+            "zh": "每天早上都慢跑。"
+          }
+        },
+        {
+          "id": "u_career",
+          "title": "職業・經歷",
+          "connectionLabel": null,
+          "hint": "長期的身分",
+          "note": null,
+          "badge": null,
+          "example": {
+            "jp": "父は銀行に[[勤めている]]。",
+            "zh": "我爸在銀行上班。"
+          }
+        }
+      ],
+      "examples": [],
+      "commonMistakes": [],
+      "comparisons": [],
+      "comparisonSetIds": [],
+      "relatedWords": []
+    }
+  ],
+  "comparisonSets": [
+    {
+      "id": "cs_conditionals",
+      "title": "條件表現的四種用法",
+      "intro": "たら・ば・と・なら 都能翻成「如果…就…」，差別在前後句的關係。",
+      "items": [
+        {
+          "grammarId": "g_tara",
+          "pattern": "たら",
+          "difference": "最萬用。一次性、偶然的事也能用",
+          "example": "駅に着いたら、電話して。"
+        },
+        {
+          "grammarId": "g_ba",
+          "pattern": "ば",
+          "difference": "一般性的條件、諺語、假設",
+          "example": "押せば、開きます。"
+        },
+        {
+          "grammarId": "g_to",
+          "pattern": "と",
+          "difference": "必然、自動發生的結果",
+          "example": "ボタンを押すと、ドアが開く。"
+        },
+        {
+          "grammarId": "g_nara",
+          "pattern": "なら",
+          "difference": "承接對方剛說的話，給建議",
+          "example": "京都なら、金閣寺でしょう。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "駅に着くと、電話してください。",
+          "correct": "駅に着い[[たら]]、電話してください。",
+          "note": "後句是命令、請求、邀約時不能用「と」。"
+        }
+      ]
+    }
+  ]
+}

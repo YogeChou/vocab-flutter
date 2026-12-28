@@ -1,0 +1,389 @@
+[
+  {
+    "expression": "食べ物",
+    "reading": "たべもの",
+    "meaning": "食物、吃的東西",
+    "partOfSpeech": "名詞",
+    "example": "日本の食べ物が大好きです。",
+    "exampleFurigana": "日本[にほん]の食[た]べ物[もの]が大好[だいす]きです。",
+    "exampleMeaning": "我很喜歡日本的食物。",
+    "tags": ["N5", "飲食"]
+  },
+  {
+    "expression": "勉強",
+    "reading": "べんきょう",
+    "meaning": "學習、用功",
+    "partOfSpeech": "名詞・サ變動詞",
+    "example": "毎日日本語を勉強します。",
+    "exampleFurigana": "毎日[まいにち]日本語[にほんご]を勉強[べんきょう]します。",
+    "exampleMeaning": "我每天學日文。",
+    "tags": ["N5", "學校"]
+  },
+  {
+    "expression": "図書館",
+    "reading": "としょかん",
+    "meaning": "圖書館",
+    "partOfSpeech": "名詞",
+    "example": "図書館で本を借りました。",
+    "exampleFurigana": "図書館[としょかん]で本[ほん]を借[か]りました。",
+    "exampleMeaning": "我在圖書館借了書。",
+    "tags": ["N5", "場所"]
+  },
+  {
+    "expression": "友達",
+    "reading": "ともだち",
+    "meaning": "朋友",
+    "partOfSpeech": "名詞",
+    "example": "友達と映画を見ました。",
+    "exampleFurigana": "友達[ともだち]と映画[えいが]を見[み]ました。",
+    "exampleMeaning": "我和朋友看了電影。",
+    "tags": ["N5"]
+  },
+  {
+    "expression": "天気",
+    "reading": "てんき",
+    "meaning": "天氣",
+    "partOfSpeech": "名詞",
+    "example": "今日はいい天気ですね。",
+    "exampleFurigana": "今日[きょう]はいい天気[てんき]ですね。",
+    "exampleMeaning": "今天天氣真好呢。",
+    "tags": ["N5"]
+  },
+  {
+    "expression": "電車",
+    "reading": "でんしゃ",
+    "meaning": "電車、火車",
+    "partOfSpeech": "名詞",
+    "example": "電車で学校に行きます。",
+    "exampleFurigana": "電車[でんしゃ]で学校[がっこう]に行[い]きます。",
+    "exampleMeaning": "我搭電車去學校。",
+    "tags": ["N5", "交通"]
+  },
+  {
+    "expression": "時間",
+    "reading": "じかん",
+    "meaning": "時間",
+    "partOfSpeech": "名詞",
+    "example": "時間がありません。",
+    "exampleFurigana": "時間[じかん]がありません。",
+    "exampleMeaning": "沒有時間了。",
+    "tags": ["N5"]
+  },
+  {
+    "expression": "仕事",
+    "reading": "しごと",
+    "meaning": "工作",
+    "partOfSpeech": "名詞",
+    "example": "仕事が忙しいです。",
+    "exampleFurigana": "仕事[しごと]が忙[いそが]しいです。",
+    "exampleMeaning": "工作很忙。",
+    "tags": ["N5", "工作"]
+  },
+  {
+    "expression": "元気",
+    "reading": "げんき",
+    "meaning": "有精神、健康",
+    "partOfSpeech": "名詞・形容動詞",
+    "example": "お元気ですか。",
+    "exampleFurigana": "お元気[げんき]ですか。",
+    "exampleMeaning": "你好嗎？",
+    "tags": ["N5", "寒暄"]
+  },
+  {
+    "expression": "大学",
+    "reading": "だいがく",
+    "meaning": "大學",
+    "partOfSpeech": "名詞",
+    "example": "妹は大学で経済を勉強しています。",
+    "exampleFurigana": "妹[いもうと]は大学[だいがく]で経済[けいざい]を勉強[べんきょう]しています。",
+    "exampleMeaning": "妹妹在大學讀經濟。",
+    "tags": ["N5", "學校"]
+  },
+  {
+    "expression": "買い物",
+    "reading": "かいもの",
+    "meaning": "購物、買東西",
+    "partOfSpeech": "名詞",
+    "example": "母と買い物に行きます。",
+    "exampleFurigana": "母[はは]と買[か]い物[もの]に行[い]きます。",
+    "exampleMeaning": "我和媽媽去買東西。",
+    "tags": ["N5", "生活"]
+  },
+  {
+    "expression": "覚える",
+    "reading": "おぼえる",
+    "meaning": "記住、背下來",
+    "partOfSpeech": "動詞（下一段）",
+    "example": "新しい単語を覚えます。",
+    "exampleFurigana": "新[あたら]しい単語[たんご]を覚[おぼ]えます。",
+    "exampleMeaning": "我要記住新單字。",
+    "tags": ["N4", "動詞"]
+  },
+  {
+    "expression": "忘れる",
+    "reading": "わすれる",
+    "meaning": "忘記",
+    "partOfSpeech": "動詞（下一段）",
+    "example": "傘を忘れました。",
+    "exampleFurigana": "傘[かさ]を忘[わす]れました。",
+    "exampleMeaning": "我忘了帶傘。",
+    "tags": ["N4", "動詞"]
+  },
+  {
+    "expression": "取り消す",
+    "reading": "とりけす",
+    "meaning": "取消、撤銷",
+    "partOfSpeech": "動詞（五段）",
+    "example": "予約を取り消しました。",
+    "exampleFurigana": "予約[よやく]を取[と]り消[け]しました。",
+    "exampleMeaning": "我取消了預約。",
+    "tags": ["N3", "動詞"]
+  },
+  {
+    "expression": "申し込む",
+    "reading": "もうしこむ",
+    "meaning": "申請、報名",
+    "partOfSpeech": "動詞（五段）",
+    "example": "試験に申し込みました。",
+    "exampleFurigana": "試験[しけん]に申[もう]し込[こ]みました。",
+    "exampleMeaning": "我報名了考試。",
+    "tags": ["N3", "動詞"]
+  },
+  {
+    "expression": "難しい",
+    "reading": "むずかしい",
+    "meaning": "困難的、難的",
+    "partOfSpeech": "形容詞",
+    "example": "この問題は難しいです。",
+    "exampleFurigana": "この問題[もんだい]は難[むずか]しいです。",
+    "exampleMeaning": "這個問題很難。",
+    "tags": ["N5", "形容詞"]
+  },
+  {
+    "expression": "静か",
+    "reading": "しずか",
+    "meaning": "安靜的",
+    "partOfSpeech": "形容動詞",
+    "example": "部屋は静かです。",
+    "exampleFurigana": "部屋[へや]は静[しず]かです。",
+    "exampleMeaning": "房間很安靜。",
+    "tags": ["N5", "形容詞"]
+  },
+  {
+    "expression": "美味しい",
+    "reading": "おいしい",
+    "meaning": "好吃的、美味的",
+    "partOfSpeech": "形容詞",
+    "example": "このラーメンは美味しいです。",
+    "exampleFurigana": "このラーメンは美味[おい]しいです。",
+    "exampleMeaning": "這碗拉麵很好吃。",
+    "tags": ["N5", "飲食"]
+  },
+  {
+    "expression": "コーヒー",
+    "reading": "コーヒー",
+    "meaning": "咖啡",
+    "partOfSpeech": "名詞",
+    "example": "毎朝コーヒーを飲みます。",
+    "exampleFurigana": "毎朝[まいあさ]コーヒーを飲[の]みます。",
+    "exampleMeaning": "我每天早上喝咖啡。",
+    "tags": ["N5", "飲食"],
+    "note": "片假名單字，沒有漢字所以不需要振假名。"
+  },
+  {
+    "expression": "一人",
+    "reading": "ひとり",
+    "meaning": "一個人、獨自",
+    "partOfSpeech": "名詞",
+    "example": "一人で旅行しました。",
+    "exampleFurigana": "一人[ひとり]で旅行[りょこう]しました。",
+    "exampleMeaning": "我獨自去旅行了。",
+    "tags": ["N5"],
+    "note": "熟字訓：整個詞讀作 ひとり，不能逐字拆。"
+  },
+  {
+    "expression": "〜ために",
+    "meaning": "為了…（目的）",
+    "tags": ["N3", "文型"],
+    "note": {
+      "id": "g_tameni",
+      "pattern": "〜ために",
+      "level": "N3",
+      "registerTags": ["書面語寄り"],
+      "shortGloss": "為了…（目的）",
+      "description": "為了實現某個目的，刻意採取後面的行動。",
+      "connection": {
+        "slots": ["動詞 辞書形", "名詞 ＋ の"],
+        "tail": "ために"
+      },
+      "usages": [
+        {
+          "id": "u_purpose",
+          "title": "目的",
+          "connectionLabel": "辞書形 ／ 名詞＋の",
+          "hint": null,
+          "note": "後句是自己能控制、刻意去做的行動。",
+          "badge": null,
+          "example": {
+            "jp": "留学する[[ために]]、お金を貯めている。",
+            "zh": "為了留學而在存錢。"
+          }
+        },
+        {
+          "id": "u_cause",
+          "title": "原因・理由",
+          "connectionLabel": "た形 ／ い形容詞",
+          "hint": null,
+          "note": "因為…所以…，後句多為負面結果。",
+          "badge": null,
+          "example": {
+            "jp": "大雨が降っ[[た]]ために、電車が止まった。",
+            "zh": "因為下了大雨，電車停駛了。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "jp": "{留学|りゅうがく}する[[ために]]、お{金|かね}を{貯|た}めている。",
+          "zh": "為了留學而在存錢。"
+        }
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "雨が降るために、試合が中止になった。",
+          "correct": "雨が降っ[[た]]ために、試合が中止になった。",
+          "note": "表示「原因」時前面要用た形。用辞書形會被理解成「目的」，整句意思就反了。"
+        }
+      ],
+      "comparisons": [
+        {
+          "targetId": "g_youni",
+          "targetPattern": "ように",
+          "selfLabel": "意志動詞",
+          "selfExample": "留学する〜",
+          "targetLabel": "無意志・可能形",
+          "targetExample": "話せる〜",
+          "keyDifference": "差別只有一個：前面的動作[[能不能自己控制]]。能 → ために，不能 → ように。"
+        }
+      ],
+      "comparisonSetIds": ["cs_conditionals"],
+      "relatedWords": [
+        { "wordId": "w_tameru", "surface": "貯める", "pos": "transitive" },
+        { "wordId": "w_tomaru", "surface": "止まる", "pos": "intransitive" },
+        { "wordId": "w_chuushi", "surface": "中止", "pos": "noun" }
+      ],
+      "comparisonSets": [
+        {
+          "id": "cs_conditionals",
+          "title": "條件表現的四種用法",
+          "intro": "たら・ば・と・なら 都能翻成「如果…就…」，差別在前後句的關係。",
+          "items": [
+            {
+              "grammarId": "g_tara",
+              "pattern": "たら",
+              "difference": "最萬用。一次性、偶然的事也能用",
+              "example": "駅に着いたら、電話して。"
+            },
+            {
+              "grammarId": "g_ba",
+              "pattern": "ば",
+              "difference": "一般性的條件、諺語、假設",
+              "example": "押せば、開きます。"
+            },
+            {
+              "grammarId": "g_to",
+              "pattern": "と",
+              "difference": "必然、自動發生的結果",
+              "example": "ボタンを押すと、ドアが開く。"
+            },
+            {
+              "grammarId": "g_nara",
+              "pattern": "なら",
+              "difference": "承接對方剛說的話，給建議",
+              "example": "京都なら、金閣寺でしょう。"
+            }
+          ],
+          "mistakes": [
+            {
+              "wrong": "駅に着くと、電話してください。",
+              "correct": "駅に着い[[たら]]、電話してください。",
+              "note": "後句是命令、請求、邀約時不能用「と」。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "expression": "〜ている",
+    "meaning": "動作或狀態的持續",
+    "tags": ["N5", "文型"],
+    "note": {
+      "id": "g_teiru",
+      "pattern": "〜ている",
+      "level": "N5",
+      "registerTags": ["口語：〜てる"],
+      "shortGloss": "動作或狀態的持續",
+      "description": null,
+      "connection": {
+        "slots": ["動詞 て形"],
+        "tail": "いる"
+      },
+      "usages": [
+        {
+          "id": "u_progress",
+          "title": "進行中",
+          "connectionLabel": null,
+          "hint": "正在做",
+          "note": null,
+          "badge": null,
+          "example": {
+            "jp": "今、ご飯を[[食べている]]。",
+            "zh": "現在正在吃飯。"
+          }
+        },
+        {
+          "id": "u_result",
+          "title": "結果狀態",
+          "connectionLabel": null,
+          "hint": null,
+          "note": null,
+          "badge": { "pos": "intransitive", "note": "動詞才有這個用法" },
+          "example": {
+            "jp": "窓が[[開いている]]。",
+            "zh": "窗戶開著。"
+          }
+        },
+        {
+          "id": "u_habit",
+          "title": "習慣・反覆",
+          "connectionLabel": null,
+          "hint": "一直都在做",
+          "note": null,
+          "badge": null,
+          "example": {
+            "jp": "毎朝ジョギングを[[している]]。",
+            "zh": "每天早上都慢跑。"
+          }
+        },
+        {
+          "id": "u_career",
+          "title": "職業・經歷",
+          "connectionLabel": null,
+          "hint": "長期的身分",
+          "note": null,
+          "badge": null,
+          "example": {
+            "jp": "父は銀行に[[勤めている]]。",
+            "zh": "我爸在銀行上班。"
+          }
+        }
+      ],
+      "examples": [],
+      "commonMistakes": [],
+      "comparisons": [],
+      "comparisonSetIds": [],
+      "relatedWords": []
+    }
+  }
+]
