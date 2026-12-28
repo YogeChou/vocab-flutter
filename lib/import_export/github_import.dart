@@ -57,6 +57,14 @@ abstract final class GitHubImport {
           'GitHub 回應錯誤（${response.statusCode}），請稍後再試。',
         );
       }
+      // Raw files are never served as HTML; this is a GitHub page (empty
+      // project, sign-in), and the CSV reader would accept its text as words.
+      if (response.headers.contentType?.mimeType == 'text/html') {
+        throw const ImportError(
+          ImportErrorCode.downloadFailed,
+          '這個連結打開的是網頁，不是檔案。請確認檔案存在，而且專案是公開的。',
+        );
+      }
       final bytes = BytesBuilder(copy: false);
       // The timeout is for a stalled connection, not for the whole file.
       await for (final chunk in response.timeout(const Duration(seconds: 20))) {

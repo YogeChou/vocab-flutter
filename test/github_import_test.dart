@@ -48,6 +48,9 @@ void main() {
           return;
         case '/ok':
           response.write('word,meaning\nneko,cat');
+        case '/page':
+          response.headers.contentType = ContentType.html;
+          response.write('<html>word,meaning</html>');
         default:
           response.statusCode = 404;
       }
@@ -63,6 +66,10 @@ void main() {
     await expectLater(
       GitHubImport.fetch(base.resolve('/missing')),
       fails('找不到檔案'),
+    );
+    await expectLater(
+      GitHubImport.fetch(base.resolve('/page')),
+      fails('不是檔案'),
     );
     await expectLater(
       GitHubImport.fetch(base.resolve('/ok'), maxBytes: 5),
