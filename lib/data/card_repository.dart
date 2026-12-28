@@ -308,6 +308,36 @@ CREATE TABLE review_logs (
     return rows.map(VocabCard.fromMap).toList();
   }
 
+  /// Words written with exactly the same kanji (受け入れ / 受け入れる).
+  ///
+  /// [excluding] drops cards the detail screen already lists elsewhere.
+  Future<List<VocabCard>> cardsWithSameKanji(
+    VocabCard card, {
+    Set<int?> excluding = const {},
+  }) async {
+    final key = card.kanjiKey;
+    if (key.isEmpty) return const [];
+    final db = await database;
+    // LIKE narrows the read; the exact comparison is on kanjiKey below.
+    final rows = await db.query(
+      'cards',
+      columns: [..._deckListColumns, 'furigana_markup'],
+      where: 'expression LIKE ? AND grouping_index NOT LIKE ?',
+      whereArgs: [
+        '%${key.runes.map(String.fromCharCode).join('%')}%',
+        '%\u0001文型\u0001%',
+      ],
+      orderBy: 'kana_order ASC, id ASC',
+    );
+    return [
+      for (final match in rows.map(VocabCard.fromMap))
+        if (match.id != card.id &&
+            !excluding.contains(match.id) &&
+            match.kanjiKey == key)
+          match,
+    ];
+  }
+
   /// First deck card whose expression matches (used by 自他 partner rows).
   Future<VocabCard?> findByExpression(
     String expression, {
@@ -763,6 +793,23 @@ CREATE TABLE review_logs (
       'WHERE introduced_at IS NOT NULL '
       'AND introduced_at >= ? AND introduced_at < ?',
       [start.toIso8601String(), end.toIso8601String()],
+    );
+    return Sqflite.firstIntValue(rows) ?? 0;
+  }
+
+  /// Ratings given since midnight, for one study tag or the whole deck.
+  Future<int> reviewedToday({required String tag, required DateTime now}) async {
+    final db = await database;
+    final filter = _tagClause(tag, prefix: 'WHERE');
+    final rows = await db.rawQuery(
+      'SELECT COUNT(*) AS c FROM review_logs '
+      'WHERE reviewed_at >= ? AND reviewed_at < ?'
+      '${filter.$1.isEmpty ? '' : ' AND card_id IN (SELECT id FROM cards ${filter.$1})'}',
+      [
+        DateTime(now.year, now.month, now.day).toIso8601String(),
+        DateTime(now.year, now.month, now.day + 1).toIso8601String(),
+        ...filter.$2,
+      ],
     );
     return Sqflite.firstIntValue(rows) ?? 0;
   }

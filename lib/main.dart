@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vocab/data/card_repository.dart';
 import 'package:vocab/fsrs/settings_store.dart';
+import 'package:vocab/models/pitch_accents.dart';
 import 'package:vocab/models/verb_pair_table.dart';
 import 'package:vocab/models/vocab_tags.dart';
 import 'package:vocab/screens/deck_list_view.dart';
@@ -28,6 +29,7 @@ Future<void> main() async {
   await CardRepository.instance.database;
   // Build 自／他 pair index before the first verb card opens.
   VerbPairTable.warmUp();
+  await PitchAccents.load();
   // Store library statistics before the stats tab is opened.
   unawaited(
     CardRepository.instance

@@ -31,6 +31,7 @@ class _QueueUpdate {
     required this.allowance,
     required this.totalDue,
     required this.nextDue,
+    required this.reviewedToday,
   });
 
   final List<VocabCard> session;
@@ -39,6 +40,7 @@ class _QueueUpdate {
   final int allowance;
   final int totalDue;
   final DateTime? nextDue;
+  final int reviewedToday;
 }
 
 /// Review session: due cards plus today's new-card allowance.
@@ -69,8 +71,8 @@ class _StudyViewState extends State<StudyView> {
   List<_MenuEntry> _menu = [];
   int _totalDue = 0;
 
-  /// Ratings given in this study round (resets when the tag filter changes).
-  int _answeredCount = 0;
+  /// Ratings given today under the current tag, read from the review log.
+  int _reviewedToday = 0;
 
   List<VocabCard> _sessionCards = [];
   List<int> _dealtOrder = [];
@@ -459,6 +461,7 @@ class _StudyViewState extends State<StudyView> {
         now: moment,
         newLimit: allowance,
       );
+      final reviewed = await repo.reviewedToday(tag: tag, now: moment);
       if (!mounted || generation != _generation) return;
 
       var dealt = _withNewcomers(_dealtOrder, session);
@@ -495,6 +498,7 @@ class _StudyViewState extends State<StudyView> {
         _now = moment;
         _newAllowance = allowance;
         _newInScope = summary.newInScope;
+        _reviewedToday = reviewed;
         _libraryIsEmpty = summary.libraryEmpty;
         _scopedIsEmpty = summary.scopedEmpty;
         _waitingOutsideTag = tag.isEmpty
@@ -562,7 +566,6 @@ class _StudyViewState extends State<StudyView> {
       _studyTag = next;
       _dealtOrder = [];
       _pendingUpdate = null;
-      _answeredCount = 0;
       _frontFace = null;
       _backFace = null;
       _frontShowsNext = false;
@@ -596,8 +599,6 @@ class _StudyViewState extends State<StudyView> {
       final log = card.apply(rating: rating, scheduler: settings.scheduler);
       await CardRepository.instance.recordReview(card, log);
       if (!mounted) return;
-
-      _answeredCount += 1;
 
       // Resolve the real next card while still showing this card's back.
       final update = await _prepareQueueAfterAnswer(answeredId: id);
@@ -664,6 +665,7 @@ class _StudyViewState extends State<StudyView> {
       _newAllowance = update.allowance;
       _totalDue = update.totalDue;
       _nextDueDate = update.nextDue;
+      _reviewedToday = update.reviewedToday;
       _frontFace = null;
       _backFace = null;
       _frontShowsNext = false;
@@ -695,6 +697,7 @@ class _StudyViewState extends State<StudyView> {
         newLimit: allowance,
       );
       final nextDue = await repo.nextDueDate(tag: tag, now: moment);
+      final reviewed = await repo.reviewedToday(tag: tag, now: moment);
       if (!mounted || generation != _generation) return null;
 
       var dealt = _withNewcomers(_dealtOrder, session);
@@ -726,6 +729,7 @@ class _StudyViewState extends State<StudyView> {
         allowance: allowance,
         totalDue: _tag.isEmpty ? dueInTag : _totalDue,
         nextDue: nextDue,
+        reviewedToday: reviewed,
       );
     } catch (_) {
       return null;
@@ -737,8 +741,12 @@ class _StudyViewState extends State<StudyView> {
     final settings = context.read<SettingsStore>();
     final queue = _didLoad ? _visibleQueue() : const <VocabCard>[];
     final tag = _tag;
-    final showingSession =
-        _didLoad && !_libraryIsEmpty && !_scopedIsEmpty && queue.isNotEmpty;
+    // Stays visible once the queue is done, so today's work can still be seen.
+    final showProgress =
+        _didLoad &&
+        !_libraryIsEmpty &&
+        !_scopedIsEmpty &&
+        _reviewedToday + queue.length > 0;
 
     return ColoredBox(
       color: IosTheme.groupedBackground(context),
@@ -777,7 +785,7 @@ class _StudyViewState extends State<StudyView> {
                 ),
               ),
             ),
-            if (showingSession)
+            if (showProgress)
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
                 child: _sessionProgress(queue.length),
@@ -892,11 +900,11 @@ class _StudyViewState extends State<StudyView> {
     );
   }
 
-  /// Done / (done + still in this round). Short learning steps can grow the
+  /// Done today / (done today + still waiting). Short learning steps can grow the
   /// total, so the bar may ease back a little — same as Swift StudyView.
   Widget _sessionProgress(int remaining) {
-    final total = _answeredCount + remaining;
-    final fraction = total == 0 ? 1.0 : _answeredCount / total;
+    final total = _reviewedToday + remaining;
+    final fraction = _reviewedToday / total;
     final secondary = IosTheme.secondaryLabel(context);
     final caption = TextStyle(
       fontSize: 13,
@@ -905,15 +913,15 @@ class _StudyViewState extends State<StudyView> {
     );
 
     return Semantics(
-      label: '進度',
-      value: '已完成 $_answeredCount 張，共 $total 張，還剩 $remaining 張',
+      label: '今天的進度',
+      value: '已複習 $_reviewedToday 次，還剩 $remaining 張',
       child: Column(
         children: [
           IosProgressBar(value: fraction, height: 3),
           const SizedBox(height: 8),
           Row(
             children: [
-              Text('$_answeredCount / $total', style: caption),
+              Text('今天 $_reviewedToday / $total', style: caption),
               const Spacer(),
               Text('還剩 $remaining', style: caption),
             ],

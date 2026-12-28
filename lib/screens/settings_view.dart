@@ -13,7 +13,7 @@ import 'package:vocab/fsrs/settings_store.dart';
 import 'package:vocab/import_export/card_importer.dart';
 import 'package:vocab/import_export/progress_backup.dart';
 import 'package:vocab/models/vocab_card.dart';
-import 'package:vocab/screens/fsrs_parameters_view.dart';
+import 'package:vocab/screens/advanced_schedule_view.dart';
 import 'package:vocab/theme/ios_theme.dart';
 import 'package:vocab/widgets/ios_ui.dart';
 
@@ -37,7 +37,6 @@ class _SettingsViewState extends State<SettingsView> {
     36500: '無上限',
   };
 
-  bool _restoreSettingsToo = true;
   bool _isRestoringBackup = false;
 
   Future<void> _save(SettingsStore settings) => settings.commit();
@@ -61,24 +60,6 @@ class _SettingsViewState extends State<SettingsView> {
                     CupertinoListSection.insetGrouped(
                       header: const Text('學習'),
                       children: [
-                        CupertinoListTile(
-                          title: Text(
-                            '目標保留率 ${(settings.desiredRetention * 100).round()}%',
-                          ),
-                          subtitle: Padding(
-                            padding: const EdgeInsets.only(top: 8, right: 8),
-                            child: CupertinoSlider(
-                              min: 0.70,
-                              max: 0.97,
-                              divisions: 27,
-                              value: settings.desiredRetention.clamp(0.70, 0.97),
-                              onChanged: (v) async {
-                                settings.desiredRetention = v;
-                                await _save(settings);
-                              },
-                            ),
-                          ),
-                        ),
                         CupertinoListTile(
                           title: const Text('每日新卡'),
                           subtitle: Text(
@@ -121,6 +102,24 @@ class _SettingsViewState extends State<SettingsView> {
                           ),
                         ),
                         CupertinoListTile(
+                          title: Text(
+                            '目標保留率 ${(settings.desiredRetention * 100).round()}%',
+                          ),
+                          subtitle: Padding(
+                            padding: const EdgeInsets.only(top: 8, right: 8),
+                            child: CupertinoSlider(
+                              min: 0.70,
+                              max: 0.97,
+                              divisions: 27,
+                              value: settings.desiredRetention.clamp(0.70, 0.97),
+                              onChanged: (v) async {
+                                settings.desiredRetention = v;
+                                await _save(settings);
+                              },
+                            ),
+                          ),
+                        ),
+                        CupertinoListTile(
                           title: const Text('最長間隔'),
                           additionalInfo: Text(
                             _intervalChoices[settings.maximumIntervalDays] ??
@@ -130,20 +129,18 @@ class _SettingsViewState extends State<SettingsView> {
                           onTap: () => _pickInterval(context, settings),
                         ),
                         CupertinoListTile(
-                          title: const Text('到期日模糊化'),
-                          subtitle: const Text('避免同一天學的字永遠同一天到期'),
-                          trailing: CupertinoSwitch(
-                            value: settings.enableFuzzing,
-                            onChanged: (v) async {
-                              settings.enableFuzzing = v;
-                              await _save(settings);
-                            },
+                          title: const Text('進階排程'),
+                          subtitle: const Text('學習步驟、模糊化、FSRS 權重'),
+                          trailing: const CupertinoListTileChevron(),
+                          onTap: () => pushCupertino(
+                            context,
+                            const AdvancedScheduleView(),
                           ),
                         ),
                       ],
                     ),
                     CupertinoListSection.insetGrouped(
-                      header: const Text('振假名'),
+                      header: const Text('卡片顯示'),
                       children: [
                         CupertinoListTile(
                           title: const Text('正面顯示振假名'),
@@ -165,87 +162,10 @@ class _SettingsViewState extends State<SettingsView> {
                             },
                           ),
                         ),
-                        CupertinoListTile(
-                          title: const Text('使用 Core Text 注音'),
-                          subtitle: const Text('Flutter 版不支援，僅保留選項以對應 Swift 版'),
-                          trailing: CupertinoSwitch(
-                            value: settings.useCoreTextRuby,
-                            onChanged: null,
-                          ),
-                        ),
                       ],
                     ),
                     CupertinoListSection.insetGrouped(
-                      header: const Text('短期步驟'),
-                      children: [
-                        _StepsSection(
-                          title: '新卡學習步驟（分鐘）',
-                          steps: settings.learningStepsMinutes,
-                          onChanged: (next) async {
-                            settings.learningStepsMinutes = next;
-                            await _save(settings);
-                          },
-                        ),
-                        _StepsSection(
-                          title: '重新學習步驟（分鐘）',
-                          steps: settings.relearningStepsMinutes,
-                          onChanged: (next) async {
-                            settings.relearningStepsMinutes = next;
-                            await _save(settings);
-                          },
-                        ),
-                      ],
-                    ),
-                    CupertinoListSection.insetGrouped(
-                      header: const Text('FSRS-6'),
-                      children: [
-                        CupertinoListTile(
-                          title: const Text('模型權重'),
-                          subtitle: Text(
-                            settings.isUsingDefaultParameters
-                                ? '使用預設參數'
-                                : '已自訂參數',
-                          ),
-                          trailing: const CupertinoListTileChevron(),
-                          onTap: () {
-                            pushCupertino(
-                              context,
-                              const FsrsParametersView(),
-                            );
-                          },
-                        ),
-                        CupertinoListTile(
-                          leading: Icon(
-                            CupertinoIcons.arrow_counterclockwise,
-                            color: settings.isUsingDefaultParameters
-                                ? IosTheme.tertiaryLabel(context)
-                                : IosTheme.accent,
-                          ),
-                          title: Text(
-                            '將權重重設為預設',
-                            style: TextStyle(
-                              color: settings.isUsingDefaultParameters
-                                  ? IosTheme.tertiaryLabel(context)
-                                  : IosTheme.label(context),
-                            ),
-                          ),
-                          onTap: settings.isUsingDefaultParameters
-                              ? null
-                              : () async {
-                                  settings.resetParametersToDefault();
-                                  await _save(settings);
-                                },
-                        ),
-                        CupertinoListTile(
-                          leading: const Icon(CupertinoIcons.table),
-                          title: const Text('匯出複習紀錄（給 optimizer）'),
-                          subtitle: const Text('CSV：card_id / rating / state'),
-                          onTap: () => _exportReviewLogCsv(context),
-                        ),
-                      ],
-                    ),
-                    CupertinoListSection.insetGrouped(
-                      header: const Text('資料'),
+                      header: const Text('備份與匯出'),
                       children: [
                         CupertinoListTile(
                           leading: const Icon(CupertinoIcons.share),
@@ -260,31 +180,35 @@ class _SettingsViewState extends State<SettingsView> {
                           title: Text(
                             _isRestoringBackup ? '正在還原…' : '匯入學習進度',
                           ),
-                          subtitle: const Text('會先清空現有單字再整批寫入'),
+                          subtitle: const Text('會取代目前全部單字與紀錄'),
                           onTap: _isRestoringBackup
                               ? null
                               : () => _importProgressBackup(context, settings),
                         ),
                         CupertinoListTile(
-                          title: const Text('匯入時一併還原設定'),
-                          subtitle: const Text('含目標記憶率、每日新卡、FSRS 權重等'),
-                          trailing: CupertinoSwitch(
-                            value: _restoreSettingsToo,
-                            onChanged: _isRestoringBackup
-                                ? null
-                                : (v) =>
-                                    setState(() => _restoreSettingsToo = v),
-                          ),
-                        ),
-                        CupertinoListTile(
                           leading: const Icon(CupertinoIcons.doc),
-                          title: const Text('匯出全部單字（僅內容 JSON）'),
+                          title: const Text('匯出單字內容（JSON）'),
                           subtitle: const Text('不含背誦進度，可再從單字庫匯入'),
                           onTap: () => _exportJson(context),
                         ),
                         CupertinoListTile(
+                          leading: const Icon(CupertinoIcons.table),
+                          title: const Text('匯出複習紀錄（CSV）'),
+                          subtitle: const Text('給 FSRS optimizer 計算個人權重'),
+                          onTap: () => _exportReviewLogCsv(context),
+                        ),
+                      ],
+                    ),
+                    const IosSectionFooter(
+                      '完整備份可與 Swift 版互相還原。',
+                    ),
+                    CupertinoListSection.insetGrouped(
+                      header: const Text('維護與清除'),
+                      children: [
+                        CupertinoListTile(
                           leading: const Icon(CupertinoIcons.hammer),
                           title: const Text('重建搜尋索引'),
+                          subtitle: const Text('搜尋或標籤篩選結果不對時使用'),
                           onTap: () => _rebuildIndexes(context),
                         ),
                         CupertinoListTile(
@@ -338,19 +262,16 @@ class _SettingsViewState extends State<SettingsView> {
                         ),
                       ],
                     ),
-                    const IosSectionFooter(
-                      '「完整備份」含單字、FSRS 排程狀態、每筆複習紀錄與學習設定，可與 Swift 版互相還原。'
-                      '「僅內容 JSON」不含背誦進度。匯入學習進度會先清空現有單字再整批寫入。',
-                    ),
                     CupertinoListSection.insetGrouped(
                       header: const Text('關於'),
                       children: [
                         CupertinoListTile(
                           title: const Text('日本語本当上手'),
-                          subtitle: const Text(
-                            'FSRS-6 · Flutter\n'
-                            '以間隔重複演算法排程複習，幫助長期記住日文詞彙。',
-                          ),
+                          subtitle: const Text('以 FSRS-6 間隔重複演算法安排複習'),
+                        ),
+                        const CupertinoListTile(
+                          title: Text('重音資料'),
+                          subtitle: Text('Kanjium（Uros O.），CC BY-SA 4.0'),
                         ),
                       ],
                     ),
@@ -452,24 +373,32 @@ class _SettingsViewState extends State<SettingsView> {
       final document = ProgressBackup.decode(bytes);
       if (!mounted) return;
 
-      final count = document.cards.length;
-      final body = _restoreSettingsToo
-          ? '會刪掉目前全部單字與複習紀錄，再寫入備份裡的 $count 張卡，並還原學習設定。'
-          : '會刪掉目前全部單字與複習紀錄，再寫入備份裡的 $count 張卡。學習設定維持現狀。';
-      final confirm = await showIosConfirm(
-        this.context,
+      final restoreSettings = await showIosActionSheet<bool>(
+        context: this.context,
         title: '匯入學習進度？',
-        body: body,
-        confirmLabel: '還原',
-        isDestructive: true,
+        message:
+            '會刪掉目前全部單字與複習紀錄，換成備份裡的 ${document.cards.length} 張卡，無法復原。',
+        actions: [
+          if (document.settings != null)
+            const IosActionSheetItem(
+              label: '還原進度與設定',
+              value: true,
+              isDestructive: true,
+            ),
+          const IosActionSheetItem(
+            label: '只還原進度',
+            value: false,
+            isDestructive: true,
+          ),
+        ],
       );
-      if (!confirm || !mounted) return;
+      if (restoreSettings == null || !mounted) return;
 
       setState(() => _isRestoringBackup = true);
       final summary = await CardRepository.instance.restoreProgressBackup(
         document,
         settings: settings,
-        restoreSettings: _restoreSettingsToo,
+        restoreSettings: restoreSettings,
       );
       if (!mounted) return;
       setState(() => _isRestoringBackup = false);
@@ -591,83 +520,3 @@ VocabCardData _cardToData(VocabCard c) => VocabCardData(
       note: c.note,
       groupingIndex: c.groupingIndex,
     );
-
-class _StepsSection extends StatelessWidget {
-  const _StepsSection({
-    required this.title,
-    required this.steps,
-    required this.onChanged,
-  });
-
-  final String title;
-  final List<double> steps;
-  final ValueChanged<List<double>> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        CupertinoListTile(
-          title: Text(title),
-          trailing: CupertinoButton(
-            padding: EdgeInsets.zero,
-            minimumSize: const Size(28, 28),
-            onPressed: () => onChanged([...steps, 10]),
-            child: const Icon(CupertinoIcons.plus_circle),
-          ),
-        ),
-        for (var i = 0; i < steps.length; i++)
-          CupertinoListTile(
-            title: Text('步驟 ${i + 1}'),
-            additionalInfo: Text(_formatMinutes(steps[i])),
-            trailing: CupertinoButton(
-              padding: EdgeInsets.zero,
-              minimumSize: const Size(28, 28),
-              onPressed: steps.length <= 1
-                  ? null
-                  : () {
-                      final next = List<double>.from(steps)..removeAt(i);
-                      onChanged(next);
-                    },
-              child: Icon(
-                CupertinoIcons.minus_circle,
-                color: steps.length <= 1
-                    ? IosTheme.tertiaryLabel(context)
-                    : IosTheme.destructive(context),
-              ),
-            ),
-            onTap: () => _editStep(context, i),
-          ),
-      ],
-    );
-  }
-
-  String _formatMinutes(double m) {
-    if (m < 60) return '${m.round()} 分鐘';
-    final h = m / 60;
-    if (h < 24) return '${h.toStringAsFixed(1)} 小時';
-    return '${(m / 1440).toStringAsFixed(1)} 天';
-  }
-
-  Future<void> _editStep(BuildContext context, int index) async {
-    final text = await showIosTextPrompt(
-      context,
-      title: '編輯步驟 ${index + 1}',
-      placeholder: '間隔（分鐘）',
-      initialValue: steps[index].toStringAsFixed(
-        steps[index] == steps[index].roundToDouble() ? 0 : 1,
-      ),
-      keyboardType: const TextInputType.numberWithOptions(decimal: true),
-      inputFormatters: [
-        FilteringTextInputFormatter.allow(RegExp(r'[\d.]')),
-      ],
-    );
-    if (text == null) return;
-    final minutes = double.tryParse(text.trim());
-    if (minutes == null || minutes <= 0) return;
-    final next = List<double>.from(steps);
-    next[index] = minutes;
-    onChanged(next);
-  }
-}

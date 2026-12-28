@@ -73,6 +73,7 @@ flutter:
     - assets/sample_vocab.json
     - assets/sample_vocab.csv
     - assets/sample_grammar.json
+    - assets/pitch_accents.tsv
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

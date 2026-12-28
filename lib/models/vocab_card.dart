@@ -122,6 +122,12 @@ class VocabCard implements VocabCardGrouping {
         partOfSpeech: partOfSpeech,
       );
 
+  static final _kanji = RegExp(r'\p{Script=Han}', unicode: true);
+
+  /// The kanji of the word in order: 受け入れる → 受入. Empty for kana words.
+  String get kanjiKey =>
+      _kanji.allMatches(expression).map((m) => m.group(0)).join();
+
   List<FuriganaSegment> get segments => FuriganaParser.segments(
         expression: expression,
         reading: reading.isEmpty ? null : reading,

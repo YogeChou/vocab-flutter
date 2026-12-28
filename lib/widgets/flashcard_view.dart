@@ -10,6 +10,7 @@ import 'package:vocab/theme/ios_theme.dart';
 import 'package:vocab/widgets/grammar_detail.dart';
 import 'package:vocab/widgets/ios_ui.dart';
 import 'package:vocab/widgets/japanese_text.dart';
+import 'package:vocab/widgets/meaning_text.dart';
 import 'package:vocab/widgets/tag_badge_rows.dart';
 import 'package:vocab/widgets/transitive_pair_detail.dart';
 
@@ -388,13 +389,7 @@ class _BackContent extends StatelessWidget {
                       ),
                       Align(
                         alignment: Alignment.centerLeft,
-                        child: Text(
-                          card.meaning,
-                          style: TextStyle(
-                            fontSize: 17,
-                            color: IosTheme.label(context),
-                          ),
-                        ),
+                        child: MeaningText(card),
                       ),
                     ],
                   ],

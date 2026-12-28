@@ -15,6 +15,7 @@ import 'package:vocab/theme/ios_theme.dart';
 import 'package:vocab/widgets/grammar_detail.dart';
 import 'package:vocab/widgets/ios_ui.dart';
 import 'package:vocab/widgets/japanese_text.dart';
+import 'package:vocab/widgets/meaning_text.dart';
 import 'package:vocab/widgets/tag_badge_rows.dart';
 import 'package:vocab/widgets/transitive_pair_detail.dart';
 
@@ -43,6 +44,7 @@ class _CardDetailViewState extends State<CardDetailView> {
   late int _shownId;
   VocabCard? _card;
   List<VocabCard> _readingMatches = [];
+  List<VocabCard> _kanjiMatches = [];
   var _loading = true;
   var _showRaw = false;
   var _copied = false;
@@ -78,6 +80,7 @@ class _CardDetailViewState extends State<CardDetailView> {
         setState(() {
           _card = null;
           _readingMatches = [];
+          _kanjiMatches = [];
           _loading = false;
         });
         return;
@@ -86,10 +89,24 @@ class _CardDetailViewState extends State<CardDetailView> {
         card.kanaOrder,
         excludingId: card.id,
       );
+      final sameKanji = await repo.cardsWithSameKanji(
+        card,
+        excluding: {for (final match in matches) match.id},
+      );
+      // 自他 partners have their own section on the same screen.
+      final partners = {
+        for (final p
+            in VerbCardInfo.verbConjugation(card)?.counterparts ?? const [])
+          p.verb,
+      };
       if (!mounted) return;
       setState(() {
         _card = card;
         _readingMatches = matches;
+        _kanjiMatches = [
+          for (final match in sameKanji)
+            if (!partners.contains(match.expression)) match,
+        ];
         _loading = false;
       });
     } catch (error) {
@@ -364,7 +381,8 @@ class _CardDetailViewState extends State<CardDetailView> {
               showsFuriganaOnExample: showExample,
               onReplace: _showMatch,
               readingMatches: _readingMatches,
-              onSelectReadingMatch: _showMatch,
+              kanjiMatches: _kanjiMatches,
+              onSelectMatch: _showMatch,
               extra: _pairExtra(card),
               scrollable: false,
             ),
@@ -388,13 +406,7 @@ class _CardDetailViewState extends State<CardDetailView> {
                 const SizedBox(height: 12),
                 Align(
                   alignment: Alignment.centerLeft,
-                  child: Text(
-                    card.meaning,
-                    style: TextStyle(
-                      fontSize: 17,
-                      color: IosTheme.label(context),
-                    ),
-                  ),
+                  child: MeaningText(card),
                 ),
               ],
             ],
@@ -446,32 +458,36 @@ class _CardDetailViewState extends State<CardDetailView> {
             ),
           ),
         ],
-        if (_readingMatches.isNotEmpty) ...[
-          const SizedBox(height: 16),
-          _heading(context, '相同讀音'),
-          _section(
-            context,
-            padding: EdgeInsets.zero,
-            child: Column(
-              children: [
-                _readingRow(context, card, isCurrent: true, showFurigana: showWord),
-                for (final match in _readingMatches) ...[
-                  Container(
-                    height: 0.5,
-                    color: IosTheme.separator(context),
-                  ),
-                  _readingRow(
-                    context,
-                    match,
-                    isCurrent: false,
-                    showFurigana: showWord,
-                    onTap: () => _showMatch(match),
-                  ),
+        for (final (title, matches) in [
+          ('相同讀音', _readingMatches),
+          ('相同漢字', _kanjiMatches),
+        ])
+          if (matches.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            _heading(context, title),
+            _section(
+              context,
+              padding: EdgeInsets.zero,
+              child: Column(
+                children: [
+                  _readingRow(context, card, isCurrent: true, showFurigana: showWord),
+                  for (final match in matches) ...[
+                    Container(
+                      height: 0.5,
+                      color: IosTheme.separator(context),
+                    ),
+                    _readingRow(
+                      context,
+                      match,
+                      isCurrent: false,
+                      showFurigana: showWord,
+                      onTap: () => _showMatch(match),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
-          ),
-        ],
+          ],
         if (card.hasExample) ...[
           const SizedBox(height: 16),
           _heading(context, '例句'),

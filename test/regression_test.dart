@@ -276,6 +276,41 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
     });
 
+    testWidgets('progress counts today and survives a restart', (
+      tester,
+    ) async {
+      final now = DateTime.now();
+      final midnight = DateTime(now.year, now.month, now.day);
+      await tester.runAsync(() async {
+        final done = await repo.insertCard(
+          _reviewed('済', due: now.add(const Duration(days: 9)))
+            ..tags = ['名詞'],
+        );
+        await repo.insertLog(_log(done, midnight));
+        await repo.insertLog(
+          _log(done, midnight.subtract(const Duration(minutes: 1))),
+        );
+        await repo.insertCard(_reviewed('残', due: now)..tags = ['動詞']);
+        expect(await repo.reviewedToday(tag: '名詞', now: now), 1);
+        expect(await repo.reviewedToday(tag: '動詞', now: now), 0);
+      });
+      await open(tester);
+      expect(find.text('今天 1 / 2'), findsOneWidget);
+      await tester.tap(find.text('顯示答案'));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tap(find.text('簡單'));
+      await settle(tester);
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text('今天 2 / 2'), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+      await open(tester);
+      expect(find.text('今天 2 / 2'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+    });
+
     testWidgets('revealing during the flip-back rates the new card', (
       tester,
     ) async {

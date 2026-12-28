@@ -190,18 +190,19 @@ adb install -r build/app/outputs/flutter-apk/app-debug.apk
 | 功能 | 說明 |
 |------|------|
 | 四個分頁 | 學習 / 單字庫 / 統計 / 設定 |
-| FSRS-6 | `lib/fsrs/fsrs.dart`，21 權重可在設定貼上 optimizer 結果 |
+| FSRS-6 | `lib/fsrs/fsrs.dart`，21 權重可在設定 → 進階排程貼上 optimizer 結果 |
 | 振假名 | `lib/furigana/furigana_parser.dart` + `JapaneseText` widget |
 | 匯入 | JSON / CSV / GitHub 檔案連結（限公開專案）/ 貼上 / 內建範例；重複：更新內容（預設）/ 略過 / 一併新增 |
+| 重音 | 單字詳細頁與學習卡背面，在意思前面顯示重音編號，如 `[0]`、`[0] [4]`；查不到就不顯示 |
 | 匯出 / 匯入學習進度 | 設定 → **匯出學習進度（完整備份）** / **匯入學習進度**：含單字、FSRS 狀態、每筆複習紀錄與設定；格式與 Swift 版 `vocab-progress-backup` 互通 |
 | 匯出複習紀錄（optimizer） | 設定 → CSV（`card_id,review_time,review_rating,review_state`） |
-| 匯出僅內容 | 設定 → 全部單字 JSON（不含進度） |
+| 匯出僅內容 | 設定 → 匯出單字內容（JSON，不含進度） |
 | 難字 | 依複習紀錄診斷，可在學習選單與單字庫篩選 |
 
 與 Swift 版刻意不同或簡化的地方：
 
 - 儲存改為 **SQLite**，不是 SwiftData。
-- iOS **Core Text ruby** 選項在 Flutter 無效（一律用自訂 Widget 排版）。
+- 沒有 iOS **Core Text ruby** 選項（一律用自訂 Widget 排版）；備份仍保留該欄位以便和 Swift 版互通。
 - iCloud Drive「記住檔案 bookmark 一鍵重匯」改為一般檔案選擇（跨平台）；Android / iOS 都可用系統檔案挑選器。
 - 自他動詞對照與動詞變化表已移植（詳情頁與學習翻面背面；有對應詞時可點進對方卡片）。
 
@@ -240,3 +241,5 @@ assets/
 ## 授權與來源
 
 演算法對齊 [py-fsrs](https://github.com/open-spaced-repetition/py-fsrs)（FSRS-6）。本專案為原 Swift「Vocab」app 的 Flutter 重寫，供 iOS / Android 共用。
+
+`assets/pitch_accents.tsv` 節錄並改寫自 [Kanjium](https://github.com/mifunetoshiro/kanjium) 的重音資料（Uros O.），以 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 授權，節錄後的檔案沿用同一授權。

@@ -8,6 +8,7 @@ import 'package:vocab/models/vocab_card.dart';
 import 'package:vocab/theme/ios_theme.dart';
 import 'package:vocab/widgets/ios_ui.dart';
 import 'package:vocab/widgets/japanese_text.dart';
+import 'package:vocab/widgets/meaning_text.dart';
 import 'package:vocab/widgets/tag_badge_rows.dart';
 
 /// Detail layout for a verb that has a 自／他 partner (Swift TransitivePairDetail).
@@ -20,7 +21,8 @@ class TransitivePairDetail extends StatefulWidget {
     this.showsFuriganaOnExample = true,
     this.onReplace,
     this.readingMatches = const [],
-    this.onSelectReadingMatch,
+    this.kanjiMatches = const [],
+    this.onSelectMatch,
     this.extra,
     this.scrollable = true,
     this.scrollController,
@@ -35,7 +37,8 @@ class TransitivePairDetail extends StatefulWidget {
   final ValueChanged<VocabCard>? onReplace;
 
   final List<VocabCard> readingMatches;
-  final ValueChanged<VocabCard>? onSelectReadingMatch;
+  final List<VocabCard> kanjiMatches;
+  final ValueChanged<VocabCard>? onSelectMatch;
 
   /// Optional trailing block (raw-data toggle, etc.).
   final Widget? extra;
@@ -116,12 +119,18 @@ class _TransitivePairDetailState extends State<TransitivePairDetail> {
         const SizedBox(height: 22),
         _sectionTitle(context, '相同讀音'),
         const SizedBox(height: 10),
-        _readingSection(context),
+        _matchSection(context, widget.readingMatches),
       ],
       const SizedBox(height: 22),
       _sectionTitle(context, '自他動詞'),
       const SizedBox(height: 10),
       _pairSection(context),
+      if (widget.kanjiMatches.isNotEmpty) ...[
+        const SizedBox(height: 22),
+        _sectionTitle(context, '相同漢字'),
+        const SizedBox(height: 10),
+        _matchSection(context, widget.kanjiMatches),
+      ],
       if (card.hasExample) ...[
         const SizedBox(height: 22),
         _sectionTitle(context, '例句'),
@@ -230,10 +239,7 @@ class _TransitivePairDetailState extends State<TransitivePairDetail> {
             ),
             Align(
               alignment: Alignment.centerLeft,
-              child: Text(
-                card.meaning,
-                style: TextStyle(color: IosTheme.label(context)),
-              ),
+              child: MeaningText(card),
             ),
           ],
         ],
@@ -260,13 +266,13 @@ class _TransitivePairDetailState extends State<TransitivePairDetail> {
     );
   }
 
-  Widget _readingSection(BuildContext context) {
+  Widget _matchSection(BuildContext context, List<VocabCard> matches) {
     return IosInsetSurface(
       borderRadius: 18,
       child: Column(
         children: [
           _readingMatchRow(context, card, isCurrent: true),
-          for (final match in widget.readingMatches) ...[
+          for (final match in matches) ...[
             Container(
               height: 0.5,
               margin: const EdgeInsets.only(left: 16),
@@ -276,9 +282,9 @@ class _TransitivePairDetailState extends State<TransitivePairDetail> {
               context,
               match,
               isCurrent: false,
-              onTap: widget.onSelectReadingMatch == null
+              onTap: widget.onSelectMatch == null
                   ? null
-                  : () => widget.onSelectReadingMatch!(match),
+                  : () => widget.onSelectMatch!(match),
             ),
           ],
         ],
